@@ -14,14 +14,14 @@ export const BorderRevealConic = () => {
   };
 
   return (
-    <div className={styles.borderRevealContainer}>
+    <div className={`${styles.borderRevealContainer} ${isAnimating ? styles.animate : ''}`}>
       <button 
         className={styles.triggerButton}
         onClick={handleClick}
       >
         Reveal Border
       </button>
-      <div className={`${styles.borderReveal} ${isAnimating ? styles.animate : ''}`}></div>
+      <div className={`${styles.borderReveal} `}></div>
       <div className={styles.blurContainer}>
         <div className={`${styles.blur} ${isAnimating ? styles.animate : ''}`}></div>
       </div>

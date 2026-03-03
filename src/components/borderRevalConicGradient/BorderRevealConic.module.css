@@ -16,10 +16,59 @@
     inherits: false;
 }
 
+@property --border-length {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
+@property --v {
+    syntax: '<number>';
+    initial-value: 0;
+    inherits: true;
+}
+
 .borderRevealContainer {
+    --width: 400;
+    --height: 200;
+    --perimeter: calc(2 * (var(--width) + var(--height)));
+    --originx: var(--width) / 2;
+    --originy: var(--height) / 2;
+
+    /* 1. Inputs */
+    --w: 400; 
+    --h: 200;
+    --v: 0; /* Animate this from 0 to (2*w + 2*h) */
+
+    /* 2. Calculated Constants */
+    --half-w: calc(var(--w) / 2);
+    --half-h: calc(var(--h) / 2);
+    --p: calc(2 * var(--w) + 2 * var(--h));
+    --p4: calc(var(--p) / 4);
+    --p2: calc(var(--p) / 2);
+
+    /* 3. Non-Conditional Formulas */
+    
+    /* X Formula: Shifted by half-height to start at Top-Right */
+    --x: clamp(
+            calc(-1 * var(--half-w)), 
+            abs(mod(var(--v) + var(--half-h), var(--p)) - var(--p2)) - var(--p4),
+            var(--half-w)
+        );
+
+    /* Y Formula: Shifted by half-width */
+    --y: clamp(
+            calc(-1 * var(--half-h)), 
+            abs(mod(var(--v) - var(--half-w), var(--p)) - var(--p2)) - var(--p4), 
+            var(--half-h)
+        );
+
+    /* 4. The Angle */
+    --angle: atan2(calc(var(--y) * 1px), calc(var(--x) * 1px));
+    
     position: relative;
-    width: 100%;
-    height: 100%;
+    width: calc(var(--width) * 1px);
+    height: calc(var(--height) * 1px);
 }
 
 .triggerButton {
@@ -44,6 +93,7 @@
 }
 
 .blurContainer {
+    --border-length: 0;
     position: absolute;
     top: 0;
     left: 0;
@@ -62,9 +112,8 @@
 
 .borderReveal, .blur {
     --border-width: 4px;
-    /* --offset-start: 0deg; */
-    --start-angle: 0deg;
-    --end-angle: 360deg;
+    --start-angle: calc(var(--border-length) / var(--perimeter) * 360 * 1deg);
+    --end-angle: 0deg;
     
     
     width: 100%;
@@ -102,8 +151,10 @@
     background: conic-gradient(
         from var(--offset-start),
         transparent 0deg,
-        transparent calc(360deg - var(--start-angle)),
-        #EED78A calc(360deg - var(--start-angle)),
+        /* transparent calc(360deg - var(--start-angle)),
+        #EED78A calc(360deg - var(--start-angle)), */
+        transparent calc(360deg - var(--angle)),
+        #EED78A calc(360deg - var(--angle)),
         #EED78A calc(360deg - var(--end-angle)),
         transparent calc(360deg - var(--end-angle)),
         transparent 360deg
@@ -112,7 +163,11 @@
     );
 }
 
-.borderReveal.animate::before, .blur.animate::before {
+/* .borderReveal.animate::before, .blur.animate::before {
+    animation: borderReveal 2s linear forwards;
+} */
+
+.borderRevealContainer.animate {
     animation: borderReveal 2s linear forwards;
 }
 
@@ -124,6 +179,7 @@
     );
 } */
 
+/* 
 @keyframes borderReveal {
     0% {
         --start-angle: 0deg;
@@ -139,5 +195,14 @@
     100% {
         --start-angle: 360deg;
         --end-angle: 360deg;
+    }
+} */
+
+@keyframes borderReveal {
+    0% {
+        --v: 0;
+    }
+    100% {
+        --v: var(--p);
     }
 }
