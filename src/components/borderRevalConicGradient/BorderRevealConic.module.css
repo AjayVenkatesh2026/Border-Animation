@@ -1,0 +1,143 @@
+@property --offset-start {
+    syntax: '<angle>';
+    initial-value: 65deg;
+    inherits: false;
+}
+
+@property --start-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@property --end-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.borderRevealContainer {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.triggerButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: none;
+    padding: none;
+    margin: none;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background-color: #646cff;
+    cursor: pointer;
+}
+
+.triggerButton:focus {
+    outline: none;
+    border: none;
+}
+
+.blurContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: blur(10px);
+}
+
+.blur {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.borderReveal, .blur {
+    --border-width: 4px;
+    /* --offset-start: 0deg; */
+    --start-angle: 0deg;
+    --end-angle: 360deg;
+    
+    
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    border-radius: 8px;
+    padding: var(--border-width);
+    mask-image:
+        linear-gradient(black 0 0),
+        linear-gradient(black 0 0);
+    mask-origin: border-box, content-box;
+    mask-clip: border-box, content-box;
+    mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.borderReveal::before, .blur::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* background: conic-gradient(
+        from var(--offset-start),
+        transparent 0deg,
+        transparent max(calc(var(--angle) - var(--max-deg)) - 30deg, 0deg),
+        #EED78A max(calc(var(--angle) - var(--max-deg)), 0deg),
+        #EED78A calc(var(--angle)),
+        transparent calc(var(--angle)),
+        transparent calc(360deg - var(--angle))
+    ); */
+    background: conic-gradient(
+        from var(--offset-start),
+        transparent 0deg,
+        transparent calc(360deg - var(--start-angle)),
+        #EED78A calc(360deg - var(--start-angle)),
+        #EED78A calc(360deg - var(--end-angle)),
+        transparent calc(360deg - var(--end-angle)),
+        transparent 360deg
+        /* transparent calc(360deg - var(--start-angle) + min(360deg - var(--angle), var(--max-deg))),
+        transparent 360deg */
+    );
+}
+
+.borderReveal.animate::before, .blur.animate::before {
+    animation: borderReveal 2s linear forwards;
+}
+
+/* .blur::before {
+    mask-image: conic-gradient(
+        from var(--offset-start),
+        transparent 0deg,
+        #EED78A calc(var(--angle) - 90deg)
+    );
+} */
+
+@keyframes borderReveal {
+    0% {
+        --start-angle: 0deg;
+        --end-angle: 0deg;
+    }
+    40% {
+        --end-angle: 0deg;
+    }
+    75% {
+        --start-angle: 360deg;
+        --end-angle: 180deg;
+    }
+    100% {
+        --start-angle: 360deg;
+        --end-angle: 360deg;
+    }
+}

@@ -1,0 +1,95 @@
+.loader {
+  z-index: 1;
+  box-sizing: border-box;
+  position: absolute;
+  display: grid;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0.5px solid transparent;
+  pointer-events: none;
+  grid-template-columns: 50% 50%;
+  gap: 0;
+
+  --progress-mask-image: radial-gradient(circle, transparent 0%, transparent 52%, black 52.5%, black 100%);
+  --progress-gradient_start: conic-gradient(from 0deg at 50% 50%, hsl(124, 64%, 48%) 314deg, hsl(137, 65%, 50%) 360deg);
+  --progress-gradient_middle: linear-gradient(182deg, hsl(44, 100%, 69%) 2.81%, hsl(44, 100%, 56%) 96.57%);
+  --progress-gradient_end: linear-gradient(121deg, hsl(0, 100%, 80%) 1.88%, hsl(0, 100%, 56%) 67.58%);
+}
+
+.loader.rectangle {
+  --progress-mask-image: linear-gradient(to right, transparent 0%, transparent 50%, black 50.5%, black 100%);
+  --progress-gradient_start: linear-gradient(90deg, hsl(124, 64%, 48%) 0%, hsl(137, 65%, 50%) 100%);
+}
+
+.progress_rectangle {
+  border-radius: 0;
+}
+
+.progress_circle {
+  border-radius: 50%;
+}
+
+.leftHalf,
+.rightHalf {
+  transform: translate3d(0, 0, 0);
+  box-sizing: border-box;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.leftHalf {
+  transform-origin: center right;
+  rotate: -1deg;
+}
+
+.leftHalf__box,
+.rightHalf__box {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+.leftHalf__box {
+  left: 0;
+  transform-origin: center right;
+}
+
+.rightHalf__box {
+  right: 0;
+  transform-origin: center left;
+}
+
+.leftHalf__circle,
+.rightHalf__circle {
+  display: block;
+  width: 199.6%;
+  height: 99.8%;
+  transform-origin: center center;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  box-sizing: border-box;
+  background-image: var(--progress-gradient_start);
+  mask-image: var(--progress-mask-image);
+}
+
+.rightHalf__circle {
+  margin-left: -100%;
+}
+
+.circle_middle {
+  width: 100%;
+  height: 100%;
+  background-image: var(--progress-gradient_middle);
+  opacity: 0;
+}
+
+.circle_end {
+  width: 100%;
+  height: 100%;
+  background-image: var(--progress-gradient_end);
+  opacity: 0;
+}

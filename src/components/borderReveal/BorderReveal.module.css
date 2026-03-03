@@ -1,0 +1,84 @@
+.borderReveal {
+    --border-width: 8px;
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    mask-image: 
+        linear-gradient(black 0 0),
+        linear-gradient(black 0 0);
+    mask-size:
+        100% 100%,
+        calc(100% - (var(--border-width) * 2))
+        calc(100% - (var(--border-width) * 2));
+    mask-position:
+        0 0,
+        var(--border-width) var(--border-width);
+    mask-repeat: no-repeat;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.borderReveal__left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+}
+
+.borderReveal__right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+}
+
+.borderReveal__left, .borderReveal__right {
+    overflow: hidden;
+}
+
+.borderReveal__left::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    height: 100%;
+    background-color: red;
+    rotate: 180deg;
+    transform-origin: right center;
+    animation: borderRevealLeft 1s linear forwards;
+}
+
+.borderReveal__right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150%;
+    height: 100%;
+    background-color: red;
+    transform-origin: left center;
+    rotate: 180deg;
+    animation: borderRevealRight 1s linear 1s forwards;
+}
+
+@keyframes borderRevealLeft {
+    0% {
+        rotate: 180deg;
+    }
+    100% {
+        rotate: 0deg;
+    }
+}
+
+@keyframes borderRevealRight {
+    0% {
+        rotate: 180deg;
+    }
+    100% {
+        rotate: 0deg;
+    }
+}
