@@ -1,6 +1,6 @@
 @property --offset-start {
     syntax: '<angle>';
-    initial-value: 65deg;
+    initial-value: 0deg;
     inherits: false;
 }
 
@@ -29,11 +29,11 @@
 }
 
 .borderRevealContainer {
-    --width: 400;
+    /* --width: 400;
     --height: 200;
-    --perimeter: calc(2 * (var(--width) + var(--height)));
-    --originx: var(--width) / 2;
-    --originy: var(--height) / 2;
+    --perimeter: calc(2 * (var(--width) + var(--height))); */
+    /* --originx: var(--width) / 2;
+    --originy: var(--height) / 2; */
 
     /* 1. Inputs */
     --w: 400; 
@@ -44,31 +44,23 @@
     --half-w: calc(var(--w) / 2);
     --half-h: calc(var(--h) / 2);
     --p: calc(2 * var(--w) + 2 * var(--h));
-    --p4: calc(var(--p) / 4);
     --p2: calc(var(--p) / 2);
 
     /* 3. Non-Conditional Formulas */
-    
-    /* X Formula: Shifted by half-height to start at Top-Right */
-    --x: clamp(
-            calc(-1 * var(--half-w)), 
-            abs(mod(var(--v) + var(--half-h), var(--p)) - var(--p2)) - var(--p4),
-            var(--half-w)
-        );
+    --step: round(down, calc(var(--v) / var(--p2)));
+    --reverseFactor: calc(-1 * (var(--step) * 2 - 1));
 
-    /* Y Formula: Shifted by half-width */
-    --y: clamp(
-            calc(-1 * var(--half-h)), 
-            abs(mod(var(--v) - var(--half-w), var(--p)) - var(--p2)) - var(--p4), 
-            var(--half-h)
-        );
+    --x-raw: calc(var(--reverseFactor) * (var(--half-w) - (var(--v) - var(--step) * var(--p2))));
+    --x: clamp(calc(-1 * var(--half-w)), var(--x-raw), var(--half-w));
+    --y: calc(var(--reverseFactor) * (var(--half-h) - max(0, var(--v) - var(--w) - var(--step) * var(--p2))));
 
     /* 4. The Angle */
     --angle: atan2(calc(var(--y) * 1px), calc(var(--x) * 1px));
-    
+    /* --angle: mod(var(--angle-raw), 360deg); */
+
     position: relative;
-    width: calc(var(--width) * 1px);
-    height: calc(var(--height) * 1px);
+    width: calc(var(--w) * 1px);
+    height: calc(var(--h) * 1px);
 }
 
 .triggerButton {
@@ -160,6 +152,11 @@
         transparent 360deg
         /* transparent calc(360deg - var(--start-angle) + min(360deg - var(--angle), var(--max-deg))),
         transparent 360deg */
+    );
+    background: conic-gradient(
+        from var(--offset-start),
+        #EED78A var(--angle),
+        transparent var(--angle)
     );
 }
 
